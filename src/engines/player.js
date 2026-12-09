@@ -1,0 +1,3 @@
+import Hls from 'hls.js'
+export function attachStream(video,url){if(!video||!url)return()=>{};let hls;if(video.canPlayType('application/vnd.apple.mpegurl'))video.src=url;else if(Hls.isSupported()){hls=new Hls({enableWorker:true,lowLatencyMode:true});hls.loadSource(url);hls.attachMedia(video)}else video.src=url;return()=>hls?.destroy()}
+export function formatTime(value=0){if(!Number.isFinite(value))return '0:00';const s=Math.floor(value);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
