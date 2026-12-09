@@ -1,0 +1,1 @@
+export function springStep(state,target,{stiffness=170,damping=14,mass=1,dt=1/60}={}){const acceleration=(-stiffness*(state.value-target)-damping*state.velocity)/mass;const velocity=state.velocity+acceleration*dt;return {value:state.value+velocity*dt,velocity}}
