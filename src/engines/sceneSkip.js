@@ -1,0 +1,3 @@
+export function histogramDistance(a,b){if(!a||!b||a.length!==b.length)return 0;let total=0;for(let i=0;i<a.length;i++)total+=Math.abs(a[i]-b[i]);return total}
+export function detectCuts(frames,threshold=42){const cuts=[];for(let i=1;i<frames.length;i++)if(histogramDistance(frames[i-1].histogram,frames[i].histogram)>threshold)cuts.push(frames[i].time);return cuts}
+export function suggestedCues(duration){return duration>300?[{kind:'Intro',start:0,end:Math.min(90,duration*.08)}]:[]}
