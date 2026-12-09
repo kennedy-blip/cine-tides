@@ -1,0 +1,2 @@
+export const defaultProfiles=[{id:'main',name:'Main Profile',kids:false,maxRating:'R',avatar:'◈'},{id:'kids',name:'Kids',kids:true,maxRating:'PG',avatar:'✦'}]
+const ranks={G:0,PG:1,'PG-13':2,R:3};export function allowedForProfile(title,profile){return Boolean(profile)&&ranks[title.rating]<=ranks[profile.maxRating]&&(profile.kids?ranks[title.rating]<=1:true)}
