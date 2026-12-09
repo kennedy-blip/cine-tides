@@ -1,0 +1,2 @@
+export function encodeTitle(title){const payload=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,id:title.id,title:title.title}))));return `CINE-TITLE://v1/${payload}`}
+export function decodeTitle(code){try{return JSON.parse(decodeURIComponent(escape(atob(code.split('/').pop()))))}catch{return null}}
