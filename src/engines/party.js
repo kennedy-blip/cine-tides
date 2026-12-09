@@ -1,0 +1,2 @@
+export function createParty(titleId,hostName='Host'){const id=crypto.randomUUID().slice(0,8);return {id,titleId,hostName,createdAt:Date.now(),locked:true,participants:[hostName]}}
+export function partyInviteUrl(party){const url=new URL(location.href);url.searchParams.set('party',party.id);return url.toString()}
