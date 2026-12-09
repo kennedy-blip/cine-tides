@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/api/(.*)","destination":"/api/cine_tides.go"},{"source":"/(.*)","destination":"/index.html"}]}
