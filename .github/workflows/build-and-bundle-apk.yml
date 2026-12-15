@@ -46,7 +46,24 @@ jobs:
       - run: npm run build
       - run: npx cap add android
       - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build Android APK (retry transient Maven rate limits)
+        shell: bash
+        run: |
+          cd android
+          chmod +x gradlew
+          for attempt in 1 2 3 4; do
+            echo "Gradle build attempt $attempt/4"
+            if ./gradlew assembleDebug --no-daemon; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              delay=$((attempt * 20))
+              echo "Build failed; waiting ${delay}s before retrying transient dependency errors."
+              sleep "$delay"
+            fi
+          done
+          echo "Gradle build failed after 4 attempts."
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: cine-tides-android-apk
